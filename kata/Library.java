@@ -137,6 +137,15 @@ public class Library{
         System.out.println("TotalCopies : " + book3.getTotalCopies());
         System.out.println("AvailableCopies : " + book3.getAvailableCopies());
 
+        //check for quantity = -3
+        try{
+            book1.borrowBook(-3);
+        }catch (IllegalArgumentException e){
+            System.out.println(e.getMessage());
+        }
+        System.out.println(book1.getAvailableCopies());//7
+
+
         System.out.println("Program completed successfully");
     }
 }
