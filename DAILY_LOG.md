@@ -189,3 +189,179 @@ The exact cause of the initial discrepancy was not established. No changes to th
 - [ ] Changes committed and pushed.
 - [ ] Commit hash and evidence posted on Issue #6.
 - [ ] Actual learning hours recorded.
+
+## Day 5 — 11 December 2026
+
+### M02 — Issue #7: Blueprint vs driver — Clean separation
+
+- Branch: `feature/oop-fundamentals`
+- Pull request: #1
+- Issue: #7
+- Actual learning hours: To be recorded
+- Status: Code cleanup and regression testing completed; commit, push and review replies pending.
+
+### Objective
+
+Maintain a clean separation of responsibilities between the Book class and the Library driver class. Improve code readability, remove unnecessary code and comments, and address the existing pull request review comments without changing business behaviour.
+
+### Changes made in Book.java
+
+- Verified that all instance variables are private.
+- Preserved the `final` modifier for immutable fields.
+- Verified that no `System.out` statements exist inside the Book class.
+- Preserved constructor validation and controlled borrowing and returning operations.
+- Removed unnecessary and misleading comments.
+- Added meaningful comments explaining the purpose of validation and object state protection.
+- Improved spacing around method declarations, conditional statements and braces.
+- Preserved all existing business logic and exception handling.
+
+### Changes made in Library.java
+
+- Verified that all Book objects are created through the constructor.
+- Verified that object state is modified only through controlled methods.
+- Removed 12 unused reference variable declarations from negative constructor tests.
+- Preserved the constructor calls to ensure validation tests still execute.
+- Retained the reference variable for the valid zero-copy Book object because its getters are used.
+- Removed redundant test comments and unnecessary blank lines.
+- Improved formatting of try-catch blocks and string concatenation.
+- Changed `String args[]` to the conventional `String[] args` declaration.
+- Added descriptive console output labels.
+- Preserved all existing validation tests and the ten boundary tests from Issue #6.
+
+### Regression testing
+
+Successfully compiled and executed the application using:
+
+`javac kata/Book.java kata/Library.java && java kata.Library`
+
+| Test | Operation | Actual result | Available copies | Status |
+|---|---|---|---|---|
+| 1 | `borrowBook(7)` | Success | 0 | Passed |
+| 2 | `borrowBook(1)` | IllegalStateException | 0 | Passed |
+| 3 | `borrowBook(0)` | IllegalArgumentException | 0 | Passed |
+| 4 | `borrowBook(-1)` | IllegalArgumentException | 0 | Passed |
+| 5 | `returnBook(3)` | Success | 3 | Passed |
+| 6 | `returnBook(4)` | Success | 7 | Passed |
+| 7 | `returnBook(-2)` | IllegalArgumentException | 7 | Passed |
+| 8 | Excess available copies | IllegalArgumentException | N/A | Passed |
+| 9 | Negative total copies | IllegalArgumentException | N/A | Passed |
+| 10 | Blank title | IllegalArgumentException | N/A | Passed |
+
+### Regression testing summary
+
+- Compilation: Successful
+- Program execution: Successful
+- Total boundary tests: 10
+- Tests passed: 10
+- Tests failed: 0
+- Behaviour regressions detected: 0
+- Existing business logic preserved.
+
+### Concepts learned
+
+#### 1. Separation of responsibilities
+
+I learned that the Book class acts as a blueprint responsible for storing object information, validating arguments, protecting object state and implementing business rules.
+
+The Library class acts as a driver responsible for creating objects, calling methods, handling exceptions and displaying results.
+
+Keeping these responsibilities separate makes the Book class reusable in different applications without depending on console output.
+
+#### 2. Exception propagation
+
+Initially, I incorrectly believed that an exception caught inside the Book class would also reach the calling application.
+
+I learned that when an exception is caught internally and is not rethrown, it does not propagate to the caller.
+
+If the Book class throws an exception without catching it, the exception propagates to the calling application, where it can be handled appropriately.
+
+I also learned that statements following an exception-throwing operation inside a try block are skipped when control transfers to the matching catch block.
+
+#### 3. Meaningful and redundant comments
+
+I learned that good comments explain why a particular operation or design decision is necessary rather than simply repeating what the code does.
+
+For example:
+
+Poor comment:
+
+`// Checks return quantity`
+
+Meaningful comment:
+
+`// Prevents available copies from exceeding the total inventory.`
+
+I also learned that unnecessary comments can be removed when the code is sufficiently understandable.
+
+#### 4. Object creation without reference variables
+
+I learned that Java allows constructor invocation without assigning the resulting object to a reference variable.
+
+For example:
+
+`Book book3 = new Book(...);`
+
+This invokes the constructor and stores the object reference if construction succeeds.
+
+`new Book(...);`
+
+This invokes the constructor without storing the reference in a local variable.
+
+The second approach is appropriate for our negative constructor tests because we only need to verify constructor validation and do not need to access the resulting object.
+
+#### 5. Refactoring
+
+I learned that refactoring improves the internal structure, readability and maintainability of code without changing its external behaviour.
+
+Removing unused variables, improving comments and maintaining consistent formatting are examples of code cleanup.
+
+#### 6. Regression testing
+
+I learned that regression testing verifies whether previously working functionality continues to work after code modifications.
+
+All ten boundary tests from Issue #6 were executed again after cleaning both Java classes, and their results matched the previous execution.
+
+#### 7. Manual testing limitations
+
+I identified that if a future developer accidentally removes the insufficient-copies validation, available copies could become negative without an exception being thrown.
+
+The current manual driver does not always explicitly report a failed test when an expected exception is not thrown.
+
+This helped me understand the importance of reliable failure detection and automated testing.
+
+#### 8. Hardcoded values
+
+I learned the difference between hardcoding object-specific information inside a blueprint class and supplying fixed sample data through a driver.
+
+The Book class should receive object-specific information through constructor arguments. The driver may supply fixed sample values for demonstration and testing purposes.
+
+### PR review comments
+
+Reviewed all three existing comments on PR #1:
+
+| Review comment | Implementation assessment |
+|---|---|
+| Missing access modifiers | Explicit access modifiers implemented |
+| ACCESS MOD | Private fields and immutable fields implemented |
+| Hardcoded values and main as driver | Constructor-based initialization and separation of responsibilities implemented |
+
+Individual replies with relevant commit hashes are pending.
+
+### Completion checklist
+
+- [x] Implementation plan posted on Issue #7.
+- [x] Understood blueprint and driver responsibilities.
+- [x] Understood exception propagation.
+- [x] Inspected Book.java.
+- [x] Inspected Library.java.
+- [x] Removed unused reference variables.
+- [x] Improved comments and formatting.
+- [x] Preserved existing business logic.
+- [x] Completed regression testing.
+- [x] All ten boundary tests passed.
+- [x] Inspected existing PR review comments.
+- [ ] Final Git verification completed.
+- [ ] Changes committed and pushed.
+- [ ] Individual PR review comments answered with commit hashes.
+- [ ] Completion evidence posted on Issue #7.
+- [ ] Actual learning hours recorded.
